@@ -3,215 +3,523 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>TRACK · 한국 러너를 위한 러닝 기록 앱 | 사전예약</title>
+<title>TRACK · 러닝 티어로 보는 내 기록 | 사전예약</title>
 <meta name="description" content="5km·10km 기록으로 정해지는 러닝 티어와 국내 코스 랭킹. 한국 러너를 위한 러닝 기록 앱 TRACK을 사전예약하고 프리미엄 1년 무료로 시작하세요.">
-<meta name="theme-color" content="#14161A">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FFFFFF">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101216">
+<link rel="canonical" href="https://victorybeforefight.github.io/track/">
+<meta property="og:url" content="https://victorybeforefight.github.io/track/">
 <meta property="og:type" content="website">
-<meta property="og:locale" content="ko_KR">
 <meta property="og:site_name" content="TRACK">
 <meta property="og:title" content="TRACK · 내 러닝, 티어로 보여 줄게요">
 <meta property="og:description" content="나이·성별을 반영한 5km·10km 기록으로 브론즈부터 챌린저까지. 사전예약하면 프리미엄 1년 무료.">
-<link rel="canonical" href="https://victorybeforefight.github.io/track/">
-<meta property="og:url" content="https://victorybeforefight.github.io/track/">
-<!-- TODO(2단계): og:image https://victorybeforefight.github.io/track/assets/og-image.png (1200×630, 새 로고+메달 1개), og:image:alt -->
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://victorybeforefight.github.io/track/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TRACK 로고와 러닝 티어 메달">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preload" as="image" href="m/gold-1.webp" fetchpriority="high">
+<script>document.documentElement.classList.add('js')</script>
 <style>
-:root{--bg:#F4F5F0;--fg:#14161A;--muted:#5A5F66;--line:#D5D7D0;--panel:#E9ECE3;--accent:#8FC400;--brand:#C6FF00;--ink:#14161A;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#14161A;--fg:#F1F3EE;--muted:#9EA3AA;--line:#2C3036;--panel:#1C1F24;--accent:#C6FF00;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#14161A;--fg:#F1F3EE;--muted:#9EA3AA;--line:#2C3036;--panel:#1C1F24;--accent:#C6FF00;color-scheme:dark}
+/* ── 토큰 (design-assets/DESIGN.md와 같은 값) ───────────────── */
+@property --a{syntax:'<color>';inherits:true;initial-value:#FBDD78}
+@property --b{syntax:'<color>';inherits:true;initial-value:#DBA61E}
+@property --on{syntax:'<color>';inherits:true;initial-value:#14161A}
+:root{
+ color-scheme:light dark;
+ --bg:#FFFFFF;--surface:#F2F4F5;--surface-2:#E4E7EA;--ink:#14161A;--mut:#5B626B;--line:#E2E5E8;
+ --lime:#C6FF00;--char:#14161A;
+ --a:#FBDD78;--b:#DBA61E;--on:#14161A;
+ --r-s:12px;--r-m:20px;--r-l:32px;
+ --ease-out:cubic-bezier(.16,1,.3,1);
+ --gut:max(20px,5vw);
+}
+@media (prefers-color-scheme:dark){:root{--bg:#101216;--surface:#1B1F24;--surface-2:#272C33;--ink:#F4F5F2;--mut:#A2A9B2;--line:#2B3037}}
+
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:"Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased;word-break:keep-all}
-.wrap{max-width:960px;margin:0 auto;padding:0 24px}
-@media(max-width:1100px){.wrap{padding-left:40px}}
-a{color:inherit}
-a:focus-visible,.btn:focus-visible{outline:3px solid var(--brand);outline-offset:3px}
-.btn{display:inline-block;background:var(--brand);color:var(--ink);font-weight:900;font-size:18px;padding:16px 32px;border-radius:999px;text-decoration:none;transition:transform .15s}
-.btn:hover{transform:translateY(-2px)}
-.dark{background:#14161A;color:#F1F3EE;--muted:#9EA3AA;--line:#2C3036}
-nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
-.logo{font-weight:900;font-size:22px;letter-spacing:.04em}
-.logo i{font-style:normal;color:var(--brand)}
-.pill{font-size:13px;font-weight:700;color:var(--brand);border:1px solid var(--brand);padding:4px 14px;border-radius:999px}
-.hero{padding:48px 0 88px;position:relative;overflow:hidden}
-.eyebrow{font-size:15px;font-weight:700;color:var(--brand);letter-spacing:.02em;margin:0 0 20px}
-h1{font-size:clamp(46px,13vw,124px);line-height:1.2;font-weight:900;letter-spacing:-.045em;margin:0 0 28px}
-h1 mark{display:inline-block;background:var(--brand);color:var(--ink);padding:0 .14em .04em;margin-top:.06em;line-height:1.08;border-radius:.1em}
-.hero p.sub{font-size:clamp(17px,2.4vw,21px);color:#C9CDD2;max-width:28em;margin:0 0 36px}
-.track{position:fixed;left:8px;top:calc(env(safe-area-inset-top,0px) + 70px);bottom:calc(env(safe-area-inset-bottom,0px) + 70px);width:16px;z-index:20;pointer-events:none}
-.track .ln{position:absolute;top:0;bottom:0;width:2px;background:rgba(140,146,152,.55)}
-.track .ln:nth-child(1){left:1px}.track .ln:nth-child(2){left:7px}.track .ln:nth-child(3){left:13px}
-.track .st{position:absolute;top:-3px;left:0;width:16px;height:3px;background:var(--brand);box-shadow:0 0 0 1px #14161A}
-.track .fin{position:absolute;bottom:-8px;left:0;width:16px;height:8px;background:conic-gradient(var(--brand) 25%,#14161A 0 50%,var(--brand) 0 75%,#14161A 0) 0 0/8px 8px;outline:1px solid #14161A}
-.track .lb{position:absolute;left:3px;writing-mode:vertical-rl;font-size:9px;font-weight:900;letter-spacing:.2em;color:#8C9298;white-space:nowrap}
-.track .lb.s{bottom:calc(100% + 8px)}.track .lb.f{top:calc(100% + 14px)}
-.track .d{position:absolute;top:0;width:10px;height:10px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 2px #14161A;will-change:transform}
-.track .d1{left:-3px}.track .d2{left:3px;opacity:.8}.track .d3{left:9px;opacity:.6}
-section{padding:88px 0}
-h2{font-size:clamp(30px,6vw,52px);line-height:1.15;font-weight:900;letter-spacing:-.035em;margin:0 0 16px}
-.lead{color:var(--muted);font-size:18px;margin:0 0 44px;max-width:34em}
-.pains{display:grid;gap:14px;grid-template-columns:1fr}
-.pain{padding:22px 24px;background:var(--panel);border-radius:18px;font-size:18px;font-weight:500}
-.pain b{display:block;font-size:13px;color:var(--accent);margin-bottom:4px;letter-spacing:.04em}
-.grid{display:grid;gap:16px;grid-template-columns:1fr}
-.card{background:var(--panel);border-radius:24px;padding:32px 28px}
-.card.big{background:var(--brand);color:var(--ink)}
-.card .tag{font-size:12px;font-weight:900;letter-spacing:.06em;color:var(--accent);margin-bottom:14px}
-.card.big .tag{color:var(--ink);opacity:.7}
-.card h3{font-size:26px;line-height:1.3;font-weight:900;letter-spacing:-.025em;margin:0 0 10px}
-.card p{margin:0;color:var(--muted);font-size:16px}
-.card.big p{color:var(--ink);opacity:.8}
-@media(min-width:720px){.pains{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr 1fr}.card.big{grid-column:1/-1;padding:44px 40px}.card.big h3{font-size:36px}}
-.phones{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 2px 22px;-webkit-overflow-scrolling:touch}
-.pw{flex:0 0 min(264px,74vw);width:min(264px,74vw);scroll-snap-align:center}
-@media(min-width:720px){.phones{display:grid;grid-template-columns:1fr 1fr;justify-items:center;gap:44px 22px;overflow:visible}}
-.phone{position:relative;background:#14161A;color:#F1F3EE;border:7px solid #08090B;border-radius:38px;padding:10px 14px 0;height:548px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.28);font-size:12px;line-height:1.45}
-.phone::before{content:"";position:absolute;top:8px;left:50%;width:58px;height:16px;margin-left:-29px;background:#08090B;border-radius:99px;z-index:2}
-.sb{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:700;padding:3px 6px 12px}
-.sbr{display:flex;align-items:center;gap:3px}.sbr i{width:3px;background:#F1F3EE;border-radius:1px}.sbr i:nth-child(1){height:4px}.sbr i:nth-child(2){height:7px}.sbr i:nth-child(3){height:10px}
-.sbr u{width:20px;height:10px;border:1.5px solid #F1F3EE;border-radius:3px;margin-left:3px;position:relative;text-decoration:none}.sbr u::after{content:"";position:absolute;inset:1px;right:4px;background:#C6FF00;border-radius:1px}
-.ah{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-.lg{font-weight:900;letter-spacing:.05em;font-size:14px}.lg b{color:#C6FF00}
-.av{width:26px;height:26px;border-radius:50%;background:#2A2E34;display:grid;place-items:center;font-size:11px;font-weight:700}
-.gr{font-size:17px;font-weight:900;letter-spacing:-.02em;line-height:1.3}
-.gs{color:#9EA3AA;font-size:11.5px;margin:2px 0 10px}
-.cd{background:#1E2126;border-radius:16px;padding:12px;margin-bottom:10px}
-.cd h4{margin:0 0 8px;font-size:11px;color:#9EA3AA;font-weight:500}
-.wk{display:flex;align-items:center;gap:12px}
-.ring{width:64px;height:64px;flex:none;position:relative}.ring svg{width:64px;height:64px;transform:rotate(-90deg)}
-.ring span{position:absolute;inset:0;display:grid;place-items:center;font-size:12px;font-weight:900;text-align:center;line-height:1.1}
-.dys{flex:1;display:flex;gap:5px;height:64px;align-items:flex-end}
-.dy{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:3px}
-.dy i{width:100%;background:#2E3238;border-radius:4px 4px 2px 2px}.dy.on i{background:#C6FF00}.dy span{font-size:9px;color:#9EA3AA}
-.chips{display:flex;gap:6px;flex-wrap:wrap}
-.chip{display:inline-flex;align-items:center;gap:5px;background:#272B31;border-radius:99px;padding:4px 10px;font-size:11px;font-weight:700}
-.chip::before{content:"";width:6px;height:6px;border-radius:50%;background:#C6FF00}.chip.off{color:#9EA3AA}.chip.off::before{background:#5A5F66}
-.rc{display:flex;gap:10px;align-items:center}
-.rc svg{width:92px;height:56px;flex:none;border-radius:10px}
-.rc b{display:block;font-size:13px}.rc span{color:#9EA3AA;font-size:11px}
-.map{display:block;width:100%;height:112px;border-radius:14px;margin-bottom:10px}
-.seg{display:flex;gap:6px;margin:2px 0 8px;flex-wrap:wrap}
-.seg span{padding:4px 11px;border-radius:99px;background:#272B31;font-size:11px;font-weight:700;color:#9EA3AA}.seg span.on{background:#C6FF00;color:#14161A}
-.ph-row{display:flex;justify-content:space-between;background:#1E2126;border-radius:14px;padding:10px 12px;margin-bottom:10px}
-.ph-row b{display:block;font-size:15px}.ph-row span{color:#9EA3AA;font-size:10px}
-.ph-bars{display:flex;align-items:flex-end;gap:7px;height:58px;margin:4px 0 4px}
-.ph-bars i{flex:1;background:#2E3238;border-radius:5px 5px 2px 2px}.ph-bars i.hi{background:#C6FF00}
-.ph-lab{display:flex;justify-content:space-between;color:#9EA3AA;font-size:10px;margin-bottom:10px}
-.ph-tip{background:#1E2126;border-left:3px solid #C6FF00;border-radius:10px;padding:10px 12px;font-size:12.5px}
-.ph-list{list-style:none;margin:6px 0 0;padding:0}
-.ph-list li{display:flex;justify-content:space-between;padding:9px 10px;border-radius:10px;font-size:13px}
-.ph-list li:nth-child(odd){background:#1A1D21}
-.ph-list li b{color:#C6FF00;margin-right:8px;font-weight:900}
-.ph-list li.me{background:#C6FF00;color:#14161A;font-weight:900}.ph-list li.me b{color:#14161A}
-.race{background:#1E2126;border-radius:14px;padding:12px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700}
-.race small{display:block;font-weight:400;color:#9EA3AA;font-size:11px}
-.race em{font-style:normal;background:#C6FF00;color:#14161A;font-weight:900;font-size:12px;padding:3px 9px;border-radius:99px}
-.tb{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-around;padding:8px 6px 14px;background:#101216;border-top:1px solid #23272D}
-.tb div{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:9.5px;color:#7C828A}.tb .on{color:#C6FF00}
-.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.pc{margin-top:16px;font-weight:700;font-size:16px}
-.pc small{display:block;font-weight:400;color:var(--muted);font-size:14px}
-.vow{list-style:none;margin:0;padding:0}
-.vow li{display:flex;gap:20px;align-items:baseline;padding:22px 0;border-top:1px solid var(--line);font-size:20px;font-weight:700}
-.vow li:last-child{border-bottom:1px solid var(--line)}
-.vow span{color:var(--accent);font-weight:900;font-size:15px;min-width:2em}
-.note{font-size:14px;color:var(--muted);margin-top:18px}
-.cta{text-align:left;padding:96px 0}
-.cta h2{font-size:clamp(34px,7vw,64px)}
-.cta p{color:#C9CDD2;font-size:18px;margin:0 0 32px;max-width:28em}
-footer{padding:28px 0 44px;font-size:14px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
-.rv{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}.rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion: reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.btn{transition:none}}
+html{scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased;overflow-x:clip;font-feature-settings:"ss06"}
+h1,h2,h3,h4,p,ul,ol{margin:0;padding:0}
+ul,ol{list-style:none}
+a{color:inherit;text-underline-offset:.2em}
+img{display:block;max-width:100%;height:auto}
+::selection{background:var(--b);color:var(--on)}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:6px}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1200px;margin:0 auto;padding-inline:var(--gut)}
+h2{font-size:clamp(32px,4.6vw,56px);line-height:1.16;font-weight:800;letter-spacing:-.04em;text-wrap:balance}
+.lead{color:var(--mut);font-size:clamp(17px,1.4vw,19px);max-width:34em;margin-top:18px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* 로고 */
+.wm{display:inline-flex;align-items:center;font-weight:900;letter-spacing:-.01em;line-height:1;text-decoration:none}
+.wm svg{width:1em;height:1em;margin-right:.08em;flex:none}
+
+/* ── 첫 화면: 티어 색이 화면을 채우고 메달이 주인공 ───────────── */
+.hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(155deg,var(--a) 0%,var(--b) 100%);color:var(--on);transition:--a .5s var(--ease-out),--b .5s var(--ease-out)}
+.hero .wrap{position:relative;min-height:min(900px,100svh);display:grid;grid-template-rows:auto 1fr auto;padding-block:20px clamp(24px,3vw,40px)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;position:relative;z-index:2}
+.top .wm{font-size:26px}
+.badge{position:relative;font-size:14px;font-weight:700;border:1.5px solid currentColor;border-radius:99px;padding:5px 14px;line-height:1.3;white-space:nowrap;text-decoration:none;transition:background-color .2s}
+.badge::after{content:"";position:absolute;inset:-8px -4px}
+.badge:hover{background:color-mix(in srgb,var(--on) 12%,transparent)}
+/* 첫 화면을 지나면 위에 고정되는 띠 */
+.bar{position:fixed;inset:0 0 auto;z-index:30;background:var(--bg);border-bottom:1px solid var(--line);transform:translateY(-100%);visibility:hidden;transition:transform .35s var(--ease-out),visibility 0s .35s}
+.bar.on{transform:none;visibility:visible;transition:transform .35s var(--ease-out),visibility 0s}
+.bar .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;height:60px;padding-top:env(safe-area-inset-top,0px)}
+.bar .wm{font-size:22px}
+.bar .cta-s{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:99px;background:var(--ink);color:var(--bg);font-weight:800;font-size:15px;text-decoration:none;transition:transform .2s var(--ease-out)}
+.bar .cta-s:hover{transform:translateY(-1px)}
+.medal{position:absolute;z-index:-1;right:calc(var(--gut) * -1 - 6vw);top:50%;width:min(64vw,780px);aspect-ratio:1;translate:0 -52%;pointer-events:none}
+.medal img{width:100%;height:100%;filter:drop-shadow(0 40px 38px rgba(0,0,0,.30));transform-origin:50% 50%}
+.medal.spin img{animation:spin var(--spin-t,3.4s) cubic-bezier(.08,.62,.16,1) both,bloom var(--spin-t,3.4s) cubic-bezier(.6,0,.3,1) both}
+@keyframes spin{from{transform:perspective(1400px) rotateY(var(--turn,-1800deg))}to{transform:perspective(1400px) rotateY(0)}}
+@keyframes bloom{0%,55%{filter:grayscale(1) brightness(1.08) drop-shadow(0 40px 38px rgba(0,0,0,.30))}100%{filter:grayscale(0) drop-shadow(0 40px 38px rgba(0,0,0,.30))}}
+.say{align-self:end;max-width:min(680px,58%);padding-block:clamp(40px,8vh,96px) 28px}
+.hero h1{font-size:clamp(44px,7.2vw,104px);line-height:1.04;font-weight:800;letter-spacing:-.04em;text-wrap:balance}
+.hero .sub{font-size:clamp(17px,1.5vw,20px);line-height:1.6;max-width:27em;margin:24px 0 32px;font-weight:500}
+.go{display:inline-flex;align-items:center;min-height:56px;padding:0 28px;border-radius:99px;background:var(--btn-bg,var(--on));color:var(--btn-fg,var(--b));font-weight:800;font-size:18px;text-decoration:none;transition:transform .2s var(--ease-out)}
+.go:hover{transform:translateY(-2px)}
+.go:active{transform:translateY(0) scale(.98)}
+.fine{font-size:14px;margin-top:14px;font-weight:500}
+/* 티어 고르기: 트랙 레인처럼 한 줄 */
+html:not(.js) .lanes{display:none}
+.lanes{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 24px;align-items:center;border-top:1.5px solid currentColor;padding-top:16px}
+.lanes p{font-size:14px;font-weight:700;line-height:1.35}
+.lanes p span{display:block;font-weight:500}
+#tiers{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+#tiers button{display:grid;justify-items:center;gap:2px;min-height:48px;padding:4px 0 6px;border-radius:14px;font-size:14px;font-weight:600;transition:background-color .3s}
+#tiers img{width:44px;height:44px}
+#tiers button:hover{background:color-mix(in srgb,var(--on) 12%,transparent)}
+#tiers [aria-pressed=true]{background:var(--btn-bg,var(--on));color:var(--btn-fg,var(--b))}
+
+/* ── 왼쪽 트랙 (스크롤을 따라 달림) ─────────────────────────── */
+.rail{position:fixed;left:12px;top:112px;bottom:96px;width:20px;z-index:20;pointer-events:none;opacity:0;transition:opacity .4s}
+.rail.on{opacity:1}
+.rail i{position:absolute;top:0;bottom:0;width:2px;background:var(--line)}
+.rail i:nth-child(1){left:1px}.rail i:nth-child(2){left:9px}.rail i:nth-child(3){left:17px}
+.rail b{position:absolute;top:0;left:4px;width:12px;height:12px;border-radius:50%;background:var(--b);box-shadow:0 0 0 2.5px var(--bg),0 0 0 4px var(--ink);will-change:transform}
+
+/* ── 고민 ───────────────────────────────────────────────── */
+.sec{padding-block:clamp(88px,12vw,160px)}
+.pain{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);align-items:start}
+.pain .head{position:sticky;top:48px}
+.pains li{font-size:clamp(22px,2.4vw,32px);font-weight:700;letter-spacing:-.03em;line-height:1.35;padding:28px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:baseline}
+.pains li:first-child{border-top:2px solid var(--ink)}
+.pains svg{width:.8em;height:.8em;translate:0 .06em;color:var(--mut)}
+
+/* ── 기능 + 휴대폰 (스크롤하면 오른쪽 화면이 바뀜) ─────────────── */
+.feat-head{max-width:760px}
+.feats{display:grid;grid-template-columns:minmax(0,1fr);gap:0;margin-top:clamp(40px,6vw,72px)}
+.f{padding-block:48px;border-top:1px solid var(--line);display:grid;gap:28px}
+.f .txt{max-width:30em}
+.state{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:700;line-height:1;border-radius:99px;padding:8px 12px;background:var(--surface);margin-bottom:18px}
+.state::before{content:"";width:9px;height:9px;border-radius:50%;box-shadow:inset 0 0 0 1.5px currentColor}
+.state.live::before{background:currentColor;box-shadow:none}
+.f h3{font-size:clamp(26px,2.6vw,36px);line-height:1.25;font-weight:800;letter-spacing:-.035em;text-wrap:balance}
+.f.lead-f h3{font-size:clamp(32px,3.6vw,48px)}
+.f.minor h3{font-size:clamp(22px,2vw,26px)}
+.f.minor p{font-size:16px}
+.f p{color:var(--mut);margin-top:14px}
+.f .cap{display:block;font-size:14px;color:var(--mut);margin-top:20px}
+.f .cap b{color:var(--ink);font-weight:700}
+.shot{justify-self:center}
+.stage{display:none}
+.stage-note{font-size:14px;color:var(--mut);text-align:center;margin-top:18px}
+
+/* ── 휴대폰 그림 (앱 v1 시안과 같은 구성, 페이지 밝기를 따름) ──── */
+.ph{--p:var(--bg);--s:var(--surface);--s2:var(--surface-2);--f:var(--ink);--g:var(--mut);--l:var(--line);--act:var(--ink);--actf:var(--bg);
+ position:relative;width:375px;height:780px;zoom:.84;background:var(--p);color:var(--f);border-radius:48px;overflow:hidden;
+ box-shadow:0 0 0 10px #08090B,0 0 0 11px #2B3037,0 40px 70px -20px rgba(0,0,0,.45);font-size:15px;line-height:1.45;text-align:left}
+.ph *{min-width:0}
+.ph-scr{position:absolute;inset:0 0 82px;overflow:hidden}
+.ph-top{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;height:70px;padding:20px 26px 0 22px}
+.ph-top .wm{font-size:22px}
+.ex{font-size:12px;font-weight:700;border:1.5px solid currentColor;border-radius:99px;padding:2px 9px;line-height:1.3}
+.ph-hero{background:linear-gradient(155deg,var(--a),var(--b));color:var(--on);position:relative;overflow:hidden}
+.ph-hero .body{position:relative;padding:12px 20px 22px;min-height:262px}
+.ph-hero .body .m{position:absolute;right:-44px;top:-18px;width:218px;height:218px;filter:drop-shadow(0 18px 14px rgba(0,0,0,.28))}
+.tn{display:block;font-size:46px;font-weight:900;letter-spacing:-.04em;line-height:1.05;position:relative}
+.ph-hero .tn{margin-top:122px}
+.pg{display:block;height:8px;border-radius:9px;background:color-mix(in srgb,var(--on) 22%,transparent);margin:12px 0 8px;overflow:hidden}.pg i{display:block;height:100%;background:var(--on);border-radius:9px}
+.rowb{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-weight:700}
+.rowb small{font-size:14px}
+.pad{padding:20px 20px 28px;display:grid;gap:24px}
+.ph h4{font-size:18px;font-weight:800;letter-spacing:-.025em}
+.ph h5{font-size:28px;font-weight:800;letter-spacing:-.035em;margin:0}
+.dist{font-size:56px;font-weight:900;letter-spacing:-.04em;line-height:1}.dist small{font-size:19px;margin-left:5px;font-weight:700;letter-spacing:-.02em}
+.g{color:var(--g)}
+.bars{display:flex;align-items:flex-end;gap:7px;height:100px;margin-top:14px}
+.bars div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;font-size:13px;color:var(--g)}
+.bars i{display:block;width:100%;border-radius:5px;background:var(--s2)}.bars .on i{background:var(--f)}.bars .now{color:var(--f);font-weight:800}
+.bars.y{gap:5px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.three b{display:block;font-size:21px;letter-spacing:-.03em;line-height:1.25}.three span{font-size:13px;color:var(--g)}
+.race{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;background:var(--s);border-radius:18px;padding:16px}.race strong{font-size:30px;font-weight:900;letter-spacing:-.04em}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--s);border-radius:13px;padding:3px}.seg span{min-height:42px;display:grid;place-items:center;border-radius:11px;font-weight:700;color:var(--g)}.seg .on{background:var(--act);color:var(--actf)}
+.say1{background:var(--s);border-radius:16px;padding:14px 16px;font-weight:600}
+.chips{display:flex;gap:7px;overflow:hidden;margin-right:-20px}.chips span{flex:none;min-height:42px;display:grid;place-items:center;padding:0 16px;border-radius:99px;background:var(--s);font-weight:700}.chips .on{background:var(--act);color:var(--actf)}
+.list{border-top:1px solid var(--l)}
+.list .r{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:52px;border-bottom:1px solid var(--l);font-weight:700}
+.list em{font-style:normal;font-weight:900;font-size:19px}.list .t{font-size:17px}
+.list .mine{background:linear-gradient(100deg,var(--a),var(--b));color:var(--on);margin:0 -20px;padding-inline:20px;border:0}
+.act{display:grid;place-items:center;width:100%;min-height:54px;border-radius:16px;background:var(--act);color:var(--actf);font-weight:800;font-size:16px}
+.shelf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 4px;text-align:center;font-size:13px;font-weight:700}
+.shelf img{width:100%;aspect-ratio:1}.shelf small{display:block;color:var(--g);font-weight:500}
+.shelf .off{color:var(--g)}.shelf .off img{filter:brightness(0);opacity:.14}
+@media (prefers-color-scheme:dark){.shelf .off img{filter:brightness(0) invert(1)}}
+.ph-nav{position:absolute;inset:auto 0 0;height:82px;background:var(--p);border-top:1px solid var(--l);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-top:6px}
+.ph-nav span{min-height:54px;display:grid;justify-items:center;align-content:center;gap:2px;font-size:13px;font-weight:600;color:var(--g)}
+.ph-nav .cur{color:var(--f);font-weight:800}.ph-nav svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}.ph-nav .cur svg{stroke-width:2.8}
+.ph-nav .plus{width:56px;height:56px;min-height:0;border-radius:50%;background:var(--lime);color:#14161A;justify-self:center}.ph-nav .plus svg{width:29px;height:29px;stroke-width:3}
+.sheet-h{display:flex;justify-content:space-between;align-items:center;padding:34px 26px 0 20px}
+.capcard{display:grid;grid-template-columns:minmax(0,1fr) 82px;gap:12px;align-items:center;background:var(--lime);color:#14161A;border-radius:22px;padding:20px}
+.capcard b{display:block;font-size:23px;font-weight:900;letter-spacing:-.035em;line-height:1.2;margin-bottom:5px}
+.read{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.read div{background:var(--s);border:1.5px solid var(--l);border-radius:14px;padding:9px 13px}
+.read span{display:block;font-size:13px;color:var(--g)}.read b{font-size:19px}
+.tierhero{text-align:center;padding:4px 20px 26px}
+.tierhero .m{width:232px;height:232px;margin:0 auto;filter:drop-shadow(0 18px 14px rgba(0,0,0,.28))}
+
+/* ── 지키고 싶은 세 가지: 트랙 레인 세 줄 ───────────────────── */
+.vows{margin-top:clamp(40px,6vw,64px);border-top:2px solid var(--ink)}
+.vows li{display:grid;grid-template-columns:clamp(56px,8vw,112px) minmax(0,1fr);align-items:center;gap:clamp(16px,3vw,40px);min-height:clamp(96px,11vw,136px);border-bottom:2px solid var(--ink);font-size:clamp(20px,2.2vw,30px);font-weight:700;letter-spacing:-.03em;line-height:1.35;padding-block:20px}
+.vows .ln{font-size:clamp(48px,7vw,96px);font-weight:900;line-height:.9;color:transparent;-webkit-text-stroke:2px var(--ink);letter-spacing:0;text-align:center}
+.note{font-size:15px;color:var(--mut);margin-top:24px;max-width:40em}
+
+/* ── 사전예약 ───────────────────────────────────────────── */
+.cta{padding-bottom:clamp(24px,4vw,48px)}
+.cta .box{position:relative;overflow:hidden;isolation:isolate;background:#14161A;color:#F4F5F2;border-radius:var(--r-l);padding:clamp(40px,7vw,96px) clamp(24px,6vw,88px)}
+@media (prefers-color-scheme:dark){.cta .box{background:#1B1F24}}
+.cta .box>img{position:absolute;z-index:-1;right:-90px;top:50%;translate:0 -50%;width:min(46%,540px);opacity:.92;filter:drop-shadow(0 30px 30px rgba(0,0,0,.5))}
+.cta h2{font-size:clamp(36px,5.6vw,72px);max-width:9em}
+.cta p{color:#A2A9B2;max-width:28em;margin-top:20px}
+.cta .gift{display:inline-block;font-size:14px;font-weight:700;color:#F4F5F2;border:1.5px solid #5B626B;border-radius:99px;padding:5px 14px;margin-bottom:22px}
+.buy{display:inline-flex;align-items:center;min-height:60px;padding:0 34px;border-radius:99px;background:var(--lime);color:#14161A;font-weight:800;font-size:19px;text-decoration:none;margin-top:36px;transition:transform .2s var(--ease-out),box-shadow .2s}
+.buy:hover{transform:translateY(-2px);box-shadow:0 12px 24px -10px rgba(198,255,0,.55)}
+.buy:focus-visible{outline-color:#F4F5F2}
+/* 초점 테두리가 바탕색과 같아지는 곳: 글자색이 아니라 대비되는 색으로 */
+.go:focus-visible,#tiers button:focus-visible{outline-color:var(--on)}
+.bar .cta-s:focus-visible{outline-color:var(--ink)}
+.cta small{display:block;font-size:14px;color:#A2A9B2;margin-top:16px}
+footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px 24px;padding-block:28px 48px;font-size:15px;color:var(--mut)}
+footer .wm{font-size:20px;color:var(--ink)}
+footer a{display:inline-flex;align-items:center;min-height:44px;padding-inline:2px}
+
+/* ── 넓은 화면 ──────────────────────────────────────────── */
+@media (min-width:960px){
+ .js .feats{grid-template-columns:minmax(0,1fr) 380px;column-gap:clamp(48px,8vw,140px)}
+ .js .f{grid-column:1;min-height:72vh;align-content:center;border-top:0;padding-block:0}
+ .js .f .shot{display:none}
+ .js .stage{display:block;grid-column:2;grid-row:1 / span 5;position:sticky;top:max(84px,calc(50vh - 330px));align-self:start;height:min(700px,calc(100vh - 108px))}
+ .js .stage .slot{position:absolute;inset:0 0 40px;display:grid;justify-items:center;opacity:0;transform:translateY(16px) scale(.98);transition:opacity .45s var(--ease-out),transform .6s var(--ease-out);pointer-events:none}
+ .js .stage .slot.on{opacity:1;transform:none}
+ .js .stage-note{position:absolute;inset:auto 0 0}
+ .js .f .txt{border-left:2px solid var(--line);padding-left:32px;transition:border-color .4s}
+ .js .f.on .txt{border-left-color:var(--ink)}
+}
+@media (max-width:959px){
+ .pain{grid-template-columns:minmax(0,1fr)}.pain .head{position:static}
+}
+@media (max-width:760px){
+ .medal{--mw:min(100vw,520px);width:var(--mw);right:-22vw;top:48px;translate:0 0}
+ .say{max-width:none;padding-top:calc(min(100vw,520px) * .9 - 24px)}
+ .lanes{grid-template-columns:minmax(0,1fr)}
+ #tiers button{font-size:0;gap:0}
+ #tiers img{width:40px;height:40px}
+ .ph{zoom:.8}
+ .cta .box{padding-bottom:230px}
+ .cta .box>img{width:280px;right:-56px;bottom:-70px;top:auto;translate:none}
+}
+@media (max-width:380px){.ph{zoom:.76}.top .wm{font-size:23px}}
+@media (min-width:761px){.rail{display:block}}
+@media (max-width:760px){.rail{display:none}}
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ .js .stage .slot{transform:none}
+}
 </style>
 </head>
 <body>
-<div class="track" aria-hidden="true"><span class="lb s">START</span><div class="st"></div><i class="ln"></i><i class="ln"></i><i class="ln"></i><b class="d d1"></b><b class="d d2"></b><b class="d d3"></b><div class="fin"></div><span class="lb f">FINISH</span></div>
-<div class="dark">
-  <div class="wrap">
-    <nav><span class="logo">TRACK<i>.</i></span><span class="pill">사전예약 중</span></nav>
-    <div class="hero">
-      <p class="eyebrow">한국 러너를 위한 러닝 기록 앱</p>
-      <h1>달린 기록,<br>이제 <mark>한눈에.</mark></h1>
-      <p class="sub">워치로 달리든 폰으로 달리든 상관없어요. 운동 앱 화면을 캡처하면 숫자를 읽어 넣고(준비 중), 어려운 숫자는 쉬운 한국어로 알려드려요.</p>
-      <a class="btn" href="#survey">사전예약하고 1년 무료 받기</a>
-      
-    </div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="lane-t" viewBox="0 0 100 100"><path fill="none" stroke="currentColor" stroke-width="13" d="M8 18H92M8 37H19Q41 37 41 59V92M92 37H81Q59 37 59 59V92"/></symbol>
+ <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11.5 12 4l8 7.5V20h-5.5v-5.5h-5V20H4z"/></symbol>
+ <symbol id="i-runs" viewBox="0 0 24 24"><path d="M5 20v-6M12 20V5M19 20v-9"/></symbol>
+ <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+ <symbol id="i-rank" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4c0 3 1 5 3.5 5M17 6h3c0 3-1 5-3.5 5M12 14v3M8 20h8"/></symbol>
+ <symbol id="i-tier" viewBox="0 0 24 24"><circle cx="12" cy="14" r="6"/><path d="M8.5 9 6 3M15.5 9 18 3M12 11.5v5"/></symbol>
+</svg>
+
+<div class="bar" id="bar"><div class="wrap"><a class="wm" href="#hero" aria-label="TRACK 맨 위로"><svg aria-hidden="true"><use href="#lane-t"/></svg>RACK</a><a class="cta-s" href="#survey">사전예약</a></div></div>
+
+<div class="rail" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+
+<header class="hero" id="hero">
+ <div class="wrap">
+  <div class="top">
+   <a class="wm" href="#hero" aria-label="TRACK"><svg aria-hidden="true"><use href="#lane-t"/></svg>RACK</a>
+   <a class="badge" href="#survey">사전예약 중</a>
   </div>
-</div>
-
-<div class="wrap">
-  <section class="rv">
-    <h2>달리는 건 좋은데,<br>기록 관리는 늘 숙제죠.</h2>
-    <p class="lead">TRACK이 풀고 싶은 문제예요. 맞는지 아닌지는 러너 여러분이 직접 알려주세요.</p>
-    <div class="pains">
-      <div class="pain"><b>PROBLEM 1</b>앱마다 기록이 흩어져 있어요</div>
-      <div class="pain"><b>PROBLEM 2</b>지표가 영어에 너무 어려워요</div>
-      <div class="pain"><b>PROBLEM 3</b>쓰던 기능이 어느 날 유료가 돼요</div>
-      <div class="pain"><b>PROBLEM 4</b>국내 코스 기록, 대회 일정은 따로 찾아봐요</div>
-    </div>
-  </section>
-
-  <section class="rv" style="padding-top:0">
-    <h2>그래서 TRACK은<br>이렇게 만들어요.</h2>
-    <p class="lead">일부는 지금 쓸 수 있고, 러닝 티어와 캡처로 기록 넣기는 준비 중이에요. 여러분의 의견에 따라 순서가 바뀔 수 있어요.</p>
-    <div class="grid">
-      <div class="card big"><div class="tag">준비 중</div><h3>캡처 한 장으로 넣고, 쉽게 읽는 내 기록</h3><p>운동 앱 화면을 캡처하면 숫자를 읽어 넣어요. 기록을 채울 때 쓰는 사진은 휴대폰 안에서만 읽어요. 어려운 용어 없이 한국어로 풀어드려요.</p></div>
-      <div class="card"><div class="tag">지금 쓸 수 있어요</div><h3>국내 코스 랭킹</h3><p>여의도 고구마런, 마곡 카피바라런, 석촌호수런 같은 국내 코스에서 기록을 올리고 순위를 봐요.</p></div>
-      <div class="card"><div class="tag">지금 쓸 수 있어요</div><h3>국내 대회 일정</h3><p>나가려는 대회를 넣으면 남은 날짜를 세어 줘요.</p></div>
-    </div>
-  </section>
-
-  <section class="rv" style="padding-top:0">
-    <h2>이런 화면을<br>구상하고 있어요.</h2>
-    <p class="lead">새 화면은 준비 중인 디자인 시안이에요. 숫자와 이름은 모두 예시고, 실제 화면은 달라질 수 있어요.</p>
-    <div class="phones">
-      <div class="pw"><div class="phone" role="img" aria-label="홈 화면 시안"><div class="sb"><span>9:41</span><span class="sbr"><i></i><i></i><i></i><u></u></span></div><div class="ah"><span class="lg">TRACK<b>.</b></span><span class="av">지</span></div><div class="gr">좋은 아침이에요, 지민님</div><div class="gs">이번 주 목표까지 8.6km 남았어요</div><div class="cd"><h4>이번 주 러닝</h4><div class="wk"><div class="ring"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="#2E3238" stroke-width="7"/><circle cx="32" cy="32" r="26" fill="none" stroke="#C6FF00" stroke-width="7" stroke-linecap="round" stroke-dasharray="116 163"/></svg><span>21.4<br>km</span></div><div class="dys"><div class="dy"><i style="height:40%"></i><span>월</span></div><div class="dy"><i style="height:6%"></i><span>화</span></div><div class="dy"><i style="height:62%"></i><span>수</span></div><div class="dy"><i style="height:28%"></i><span>목</span></div><div class="dy"><i style="height:74%"></i><span>금</span></div><div class="dy on"><i style="height:90%"></i><span>토</span></div><div class="dy"><i style="height:6%"></i><span>일</span></div></div></div></div><div class="cd"><h4>기록 넣기</h4><div class="chips"><span class="chip">직접 입력</span><span class="chip off">캡처 · 준비 중</span></div></div><div class="cd rc"><svg class="" viewBox="0 0 240 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="240" height="120" fill="#16181C"/><path d="M0 100C60 85 120 112 240 92" stroke="#1B2A33" stroke-width="14" fill="none"/><path d="M0 40H240M0 80H240M60 0V120M150 0V120" stroke="#23272D" stroke-width="5" fill="none"/><path d="M22 96C52 88 62 48 98 54S142 92 172 60S206 32 220 36" fill="none" stroke="#C6FF00" stroke-width="3.5" stroke-linecap="round"/><circle cx="22" cy="96" r="4.5" fill="#F1F3EE"/><circle cx="220" cy="36" r="5" fill="#C6FF00" stroke="#14161A" stroke-width="2"/></svg><div><b>어제 · 탄천 러닝</b><span>5.21km · 5:48/km</span></div></div><div class="tb"><div class="on"><svg class="ic" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>홈</div><div><svg class="ic" viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>기록</div><div><svg class="ic" viewBox="0 0 24 24"><path d="M5 21V10M12 21V4M19 21V14"/></svg>랭킹</div><div><svg class="ic" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>대회</div></div></div><div class="pc">한눈에 보는 내 러닝<small>직접 입력하거나 캡처로 간단하게</small></div></div>
-      <div class="pw"><div class="phone" role="img" aria-label="기록 분석 화면 시안"><div class="sb"><span>9:41</span><span class="sbr"><i></i><i></i><i></i><u></u></span></div><div class="ah"><span class="lg" style="font-size:13px;letter-spacing:0">‹ 탄천 러닝</span><span style="color:#9EA3AA;font-size:11px">어제 18:40</span></div><svg class="map" viewBox="0 0 240 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="240" height="120" fill="#16181C"/><path d="M0 100C60 85 120 112 240 92" stroke="#1B2A33" stroke-width="14" fill="none"/><path d="M0 40H240M0 80H240M60 0V120M150 0V120" stroke="#23272D" stroke-width="5" fill="none"/><path d="M22 96C52 88 62 48 98 54S142 92 172 60S206 32 220 36" fill="none" stroke="#C6FF00" stroke-width="3.5" stroke-linecap="round"/><circle cx="22" cy="96" r="4.5" fill="#F1F3EE"/><circle cx="220" cy="36" r="5" fill="#C6FF00" stroke="#14161A" stroke-width="2"/></svg><div class="ph-row"><div><b>5.21km</b><span>거리</span></div><div><b>30:14</b><span>시간</span></div><div><b>5:48</b><span>평균 페이스</span></div></div><div class="ph-bars"><i style="height:62%"></i><i style="height:70%"></i><i class="hi" style="height:88%"></i><i style="height:74%"></i><i style="height:60%"></i></div><div class="ph-lab"><span>1km</span><span>2</span><span>3</span><span>4</span><span>5</span></div><div class="ph-tip">지난주보다 평균 페이스가 12초 빨라졌어요. 심박도 안정적이라 좋은 흐름이에요.</div><div class="tb"><div><svg class="ic" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>홈</div><div class="on"><svg class="ic" viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>기록</div><div><svg class="ic" viewBox="0 0 24 24"><path d="M5 21V10M12 21V4M19 21V14"/></svg>랭킹</div><div><svg class="ic" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>대회</div></div></div><div class="pc">쉬운 한국어 기록 분석<small>숫자 대신 한 줄로 알려줘요</small></div></div>
-      <div class="pw"><div class="phone" role="img" aria-label="국내 코스 랭킹 화면 시안"><div class="sb"><span>9:41</span><span class="sbr"><i></i><i></i><i></i><u></u></span></div><div class="ah"><span class="lg" style="font-size:15px;letter-spacing:0">랭킹</span><span style="color:#9EA3AA;font-size:11px">이번 달</span></div><div class="seg"><span class="on">고구마런</span><span>카피바라런</span><span>석촌호수런</span></div><div class="ph-t" style="font-size:11px;font-weight:900;letter-spacing:.08em;color:#C6FF00">5KM 기록</div><ul class="ph-list"><li><span><b>1</b>달리는고래</span><span>21:40</span></li><li><span><b>2</b>새벽러너</span><span>22:05</span></li><li><span><b>3</b>한강바람</span><span>22:31</span></li><li><span><b>4</b>트랙러버</span><span>22:58</span></li><li><span><b>5</b>주말러너</span><span>23:12</span></li><li style="justify-content:center;color:#9EA3AA;background:none">⋯</li><li class="me"><span><b>27</b>나</span><span>29:10</span></li></ul><div class="tb"><div><svg class="ic" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>홈</div><div><svg class="ic" viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>기록</div><div class="on"><svg class="ic" viewBox="0 0 24 24"><path d="M5 21V10M12 21V4M19 21V14"/></svg>랭킹</div><div><svg class="ic" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>대회</div></div></div><div class="pc">국내 코스 랭킹<small>여의도·마곡·석촌호수 코스에서</small></div></div>
-      <div class="pw"><div class="phone" role="img" aria-label="국내 대회 일정 화면 시안"><div class="sb"><span>9:41</span><span class="sbr"><i></i><i></i><i></i><u></u></span></div><div class="ah"><span class="lg" style="font-size:15px;letter-spacing:0">대회</span></div><div class="seg"><span class="on">전체</span><span>10K</span><span>하프</span><span>풀</span></div><div class="race"><span>가을 10K 레이스<small>서울 · 10K</small></span><em>D-21</em></div><div class="race"><span>겨울 하프 마라톤<small>경기 · 하프</small></span><em>D-63</em></div><div class="race"><span>봄 5K 챌린지<small>부산 · 5K</small></span><em>D-120</em></div><div class="ph-tip" style="margin-top:12px">가을 10K 레이스까지 21일 남았어요.</div><div class="tb"><div><svg class="ic" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>홈</div><div><svg class="ic" viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>기록</div><div><svg class="ic" viewBox="0 0 24 24"><path d="M5 21V10M12 21V4M19 21V14"/></svg>랭킹</div><div class="on"><svg class="ic" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>대회</div></div></div><div class="pc">국내 대회 일정<small>남은 날짜를 세어 줘요</small></div></div>
-    </div>
-  </section>
-
-  <section class="rv" style="padding-top:0">
-    <h2>만들 때 지키고 싶은<br>세 가지.</h2>
-    <ul class="vow">
-      <li><span>01</span>내 기록은 내 것. 가져오기와 내보내기는 쉽게.</li>
-      <li><span>02</span>피드와 팔로우 부담 없이, 기록에만 집중.</li>
-      <li><span>03</span>기본 기록 분석은 누구나 쓸 수 있게.</li>
-    </ul>
-    <p class="note">기본 웹앱은 지금 써 볼 수 있고, 새 앱은 만드는 중이에요. 위 약속은 출시 전에 설문 의견을 반영해 확정할게요.</p>
-  </section>
-</div>
-
-<div class="dark" id="survey">
-  <div class="wrap">
-    <div class="cta rv">
-      <span class="pill" style="display:inline-block;margin-bottom:18px">사전예약 혜택</span>
-      <h2>프리미엄 플랜<br>1년 무료로 시작해요.</h2>
-      <p>출시 전에 사전예약해 주시는 분께 프리미엄 플랜 1년 무료 이용권을 드려요. 1분 설문에 답해주시면 원하는 기능을 먼저 반영할게요.</p>
-      <a class="btn" href="https://tally.so/r/2jA6jb" target="_blank" rel="noopener">사전예약하기</a>
-      <p style="font-size:14px;color:#9EA3AA;margin:16px 0 0">이용권은 출시 후 사전예약 시 입력한 이메일로 안내드려요.</p>
-    </div>
+  <figure class="medal spin" id="medal" style="margin:0">
+   <img src="m/gold-1.webp" width="1000" height="1000" alt="골드 티어 메달 (예시)" id="medal-img" fetchpriority="high">
+  </figure>
+  <div class="say">
+   <h1>내 러닝,<br>티어로 보여&nbsp;줄게요.</h1>
+   <p class="sub">한국 러너를 위한 러닝 기록 앱 TRACK. 5km·10km 기록으로 브론즈부터 챌린저까지. 달린 거리의 합이 아니라 기록으로, 나이와 성별을 반영해서 정해요.</p>
+   <a class="go" href="#survey">사전예약하고 1년 무료 받기</a>
+   <p class="fine">러닝 티어는 준비 중이에요.</p>
   </div>
-</div>
+  <div class="lanes">
+   <p id="tiers-label">티어 7단계<span>눌러서 색을 바꿔 보세요</span></p>
+   <div id="tiers" role="group" aria-labelledby="tiers-label"></div>
+  </div>
+ </div>
+</header>
 
-<div class="wrap">
-  <footer><span>© TRACK</span><span>인스타그램 <a href="https://www.instagram.com/mytrack_official" target="_blank" rel="noopener">@mytrack_official</a> 에서 개발 소식을 전해요</span></footer>
-</div>
+<main>
+ <section class="sec wrap pain" aria-labelledby="pain-h">
+  <div class="head">
+   <h2 id="pain-h">달리는 건 좋은데,<br>기록 관리는 늘 숙제죠.</h2>
+   <p class="lead">TRACK이 풀고 싶은 문제예요. 맞는지 아닌지는 러너 여러분이 직접 알려 주세요.</p>
+  </div>
+  <ul class="pains">
+   <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>앱마다 기록이 흩어져 있어요</li>
+   <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>지표가 영어에 너무 어려워요</li>
+   <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>쓰던 기능이 어느 날 유료가 돼요</li>
+   <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>내 기록이 어느 정도인지 감이 안 와요</li>
+  </ul>
+ </section>
+
+ <section class="sec wrap" style="padding-top:0" aria-labelledby="feat-h">
+  <div class="feat-head">
+   <h2 id="feat-h">그래서 TRACK은<br>이렇게 만들어요.</h2>
+   <p class="lead">일부는 지금 쓸 수 있고, 일부는 준비 중이에요. 여러분의 의견에 따라 순서가 바뀔 수 있어요. 휴대폰 화면은 새 디자인 시안이고, 화면 속 숫자와 이름은 모두 예시예요.</p>
+  </div>
+  <div class="feats">
+
+   <article class="f lead-f" data-k="0">
+    <div class="txt">
+     <span class="state">준비 중</span>
+     <h3>5km·10km 기록으로 정해지는 러닝 티어</h3>
+     <p>달린 거리의 합이 아니라 5km·10km 기록으로, 나이와 성별을 반영해서 정해요. 브론즈, 실버, 골드, 플래티넘, 다이아, 마스터, 챌린저까지 7단계예요.</p>
+     <span class="cap"><b>티어 화면</b>, 5km·10km 기록으로 정해져요</span>
+    </div>
+    <div class="shot">
+     <div class="ph" role="img" aria-label="TRACK 티어 화면 예시">
+      <div class="ph-scr">
+       <div class="ph-hero">
+        <div class="ph-top"><span class="wm"><svg aria-hidden="true"><use href="#lane-t"/></svg>RACK</span><span class="ex">예시</span></div>
+        <div class="tierhero"><img class="m" data-medal src="m/gold-2-m.webp" alt="" width="480" height="480" loading="lazy"><span class="tn" data-tname>골드 2</span><b class="num" data-tscore>예상 548점</b></div>
+       </div>
+       <div class="pad">
+        <span class="act">인증 카드 만들기</span>
+        <section><h4 style="margin-bottom:12px">메달장</h4><div class="shelf" data-shelf><div class=""><img src="m/bronze-xs.webp" alt="" width="128" height="128" loading="lazy">브론즈<small>받음</small></div><div class=""><img src="m/silver-xs.webp" alt="" width="128" height="128" loading="lazy">실버<small>받음</small></div><div class=""><img src="m/gold-xs.webp" alt="" width="128" height="128" loading="lazy">골드<small>지금</small></div><div class="off"><img src="m/platinum-xs.webp" alt="" width="128" height="128" loading="lazy">플래티넘<small>600점부터</small></div><div class="off"><img src="m/diamond-xs.webp" alt="" width="128" height="128" loading="lazy">다이아<small>700점부터</small></div><div class="off"><img src="m/master-xs.webp" alt="" width="128" height="128" loading="lazy">마스터<small>800점부터</small></div><div class="off"><img src="m/challenger-xs.webp" alt="" width="128" height="128" loading="lazy">챌린저<small>900점부터</small></div></div></section>
+       </div>
+      </div>
+      <div class="ph-nav"><span><svg><use href="#i-home"/></svg>홈</span><span><svg><use href="#i-runs"/></svg>기록</span><span class="plus"><svg><use href="#i-plus"/></svg></span><span><svg><use href="#i-rank"/></svg>랭킹</span><span class="cur"><svg><use href="#i-tier"/></svg>티어</span></div>
+     </div>
+    </div>
+   </article>
+
+   <article class="f" data-k="1">
+    <div class="txt">
+     <span class="state">준비 중</span>
+     <h3>운동 앱 화면을 캡처하면 숫자를 읽어 넣어요</h3>
+     <p>워치나 다른 앱으로 달렸다면 결과 화면을 캡처해서 올리세요. 거리와 시간을 읽어 기록으로 넣어 드려요. 기록을 채울 때 쓰는 사진은 휴대폰 안에서만 읽어요.</p>
+     <span class="cap"><b>+ 버튼</b>, 캡처 한 장이면 기록 끝</span>
+    </div>
+    <div class="shot">
+     <div class="ph" role="img" aria-label="캡처로 기록 넣기 화면 예시">
+      <div class="ph-scr">
+       <div class="sheet-h"><h5>기록 추가</h5><span class="ex">예시</span></div>
+       <div class="pad">
+        <div class="capcard"><span><b>캡처로 채우기</b>운동 앱 화면을 고르면 숫자를 읽어 넣어요</span>
+         <svg viewBox="0 0 96 120" aria-hidden="true"><rect x="16" y="4" width="66" height="112" rx="13" fill="#14161a"/><path d="M27 32h34M27 47h22" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M27 92q12-30 22-14t22-16" fill="none" stroke="#c6ff00" stroke-width="6" stroke-linecap="round"/></svg></div>
+        <section><h4>캡처에서 읽은 값</h4><p class="g" style="font-size:14px;margin:4px 0 12px">틀린 곳이 있으면 고쳐 주세요</p>
+         <div class="read num"><div><span>거리</span><b>10.02km</b></div><div><span>시간</span><b>52:10</b></div><div><span>날짜</span><b>12월 24일</b></div><div><span>코스</span><b>고구마런</b></div></div></section>
+        <span class="act">이 기록으로 저장</span>
+        <p class="g" style="font-size:13px;text-align:center">사진은 휴대폰 안에서만 읽어요</p>
+       </div>
+      </div>
+      <div class="ph-nav"><span><svg><use href="#i-home"/></svg>홈</span><span><svg><use href="#i-runs"/></svg>기록</span><span class="plus"><svg><use href="#i-plus"/></svg></span><span><svg><use href="#i-rank"/></svg>랭킹</span><span><svg><use href="#i-tier"/></svg>티어</span></div>
+     </div>
+    </div>
+   </article>
+
+   <article class="f" data-k="2">
+    <div class="txt">
+     <span class="state live">지금 쓸 수 있어요</span>
+     <h3>국내 코스 랭킹</h3>
+     <p>여의도 고구마런, 마곡 카피바라런, 석촌호수런 같은 국내 코스에서 기록을 올리고 순위를 봐요.</p>
+     <span class="cap"><b>랭킹 화면</b>, 여의도·마곡·석촌호수 코스에서</span>
+    </div>
+    <div class="shot">
+     <div class="ph" role="img" aria-label="TRACK 랭킹 화면 예시">
+      <div class="ph-scr">
+       <div class="sheet-h"><h5>랭킹</h5><span class="ex">예시</span></div>
+       <div class="pad">
+        <div class="chips"><span class="on">고구마런</span><span>카피바라런</span><span>석촌호수런</span></div>
+        <section><p class="g">여의도 고구마런, 내 순위</p><span class="dist num">5<small>위</small></span></section>
+        <div class="list num">
+         <div class="r"><em>1</em><b>새벽러너</b><b class="t">38:12</b></div>
+         <div class="r"><em>2</em><b>주말토끼</b><b class="t">39:40</b></div>
+         <div class="r"><em>3</em><b>느린치타</b><b class="t">41:05</b></div>
+         <div class="r"><em>4</em><b>월급런</b><b class="t">42:31</b></div>
+         <div class="r mine"><em>5</em><b>나</b><b class="t">43:52</b></div>
+         <div class="r"><em>6</em><b>오늘도5K</b><b class="t">45:20</b></div>
+        </div>
+       </div>
+      </div>
+      <div class="ph-nav"><span><svg><use href="#i-home"/></svg>홈</span><span><svg><use href="#i-runs"/></svg>기록</span><span class="plus"><svg><use href="#i-plus"/></svg></span><span class="cur"><svg><use href="#i-rank"/></svg>랭킹</span><span><svg><use href="#i-tier"/></svg>티어</span></div>
+     </div>
+    </div>
+   </article>
+
+   <article class="f" data-k="3">
+    <div class="txt">
+     <span class="state live">지금 쓸 수 있어요</span>
+     <h3>거리와 시간만 넣으면 페이스까지</h3>
+     <p>어려운 용어 없이 이번 주 얼마나 달렸는지, 내 베스트는 언제였는지 한눈에 보여요. 기록은 언제든 내보내고 불러올 수 있어요.</p>
+     <span class="cap"><b>기록 화면</b>, 숫자 대신 한 줄로 알려 줘요</span>
+    </div>
+    <div class="shot">
+     <div class="ph" role="img" aria-label="TRACK 기록 화면 예시">
+      <div class="ph-scr">
+       <div class="sheet-h"><h5>기록</h5><span class="ex">예시</span></div>
+       <div class="pad">
+        <div class="seg"><span>주</span><span>월</span><span class="on">년</span><span>전체</span></div>
+        <section><p class="g">2026년</p><span class="dist num">742.6<small>km</small></span>
+         <div class="bars y"><div class="on"><i style="height:38px"></i>1</div><div class="on"><i style="height:30px"></i>2</div><div class="on"><i style="height:46px"></i>3</div><div class="on"><i style="height:58px"></i>4</div><div class="on"><i style="height:52px"></i>5</div><div class="on"><i style="height:44px"></i>6</div><div class="on"><i style="height:40px"></i>7</div><div class="on"><i style="height:50px"></i>8</div><div class="on"><i style="height:66px"></i>9</div><div class="on"><i style="height:78px"></i>10</div><div class="on"><i style="height:62px"></i>11</div><div class="on now"><i style="height:48px"></i>12</div></div></section>
+        <p class="say1">지난달보다 5km 기록이 41초 빨라졌어요.</p>
+        <section><h4 style="margin-bottom:10px">내 최고 기록</h4><div class="three num"><div><b>24:31</b><span>5km</span></div><div><b>51:58</b><span>10km</span></div><div><b>1:56:20</b><span>하프</span></div></div></section>
+       </div>
+      </div>
+      <div class="ph-nav"><span><svg><use href="#i-home"/></svg>홈</span><span class="cur"><svg><use href="#i-runs"/></svg>기록</span><span class="plus"><svg><use href="#i-plus"/></svg></span><span><svg><use href="#i-rank"/></svg>랭킹</span><span><svg><use href="#i-tier"/></svg>티어</span></div>
+     </div>
+    </div>
+   </article>
+
+   <!-- 대회: 보조 기능으로 짧게 유지 (총괄 결정 2026-12-24) -->
+   <article class="f minor" data-k="4">
+    <div class="txt">
+     <span class="state live">지금 쓸 수 있어요</span>
+     <h3>국내 대회 일정</h3>
+     <p>나가려는 대회를 넣으면 남은 날짜를 세어 줘요. 새 앱에서는 다음 대회가 홈에 바로 보여요.</p>
+     <span class="cap"><b>홈 화면</b>, 이번 주 거리와 내 티어를 바로</span>
+    </div>
+    <div class="shot">
+     <div class="ph" role="img" aria-label="TRACK 홈 화면 예시">
+      <div class="ph-scr">
+       <div class="ph-hero">
+        <div class="ph-top"><span class="wm"><svg aria-hidden="true"><use href="#lane-t"/></svg>RACK</span><span class="ex">예시</span></div>
+        <div class="body">
+         <img class="m" data-medal src="m/gold-2-m.webp" alt="" width="480" height="480" loading="lazy">
+         <span class="tn" data-tname>골드 2</span>
+         <span class="pg"><i data-tpct style="width:45%"></i></span>
+         <span class="rowb num"><span data-tscore>예상 548점</span><small data-tnext>골드 1까지 18점</small></span>
+        </div>
+       </div>
+       <div class="pad">
+        <section><h4>이번 주</h4><div class="rowb"><span class="dist num">21.4<small>km</small></span><span class="g">목표 30km</span></div>
+         <div class="bars"><div class="on"><i style="height:44px"></i>월</div><div><i style="height:4px"></i>화</div><div class="on"><i style="height:62px"></i>수</div><div class="on now"><i style="height:30px"></i>목</div><div><i style="height:4px"></i>금</div><div><i style="height:4px"></i>토</div><div><i style="height:4px"></i>일</div></div></section>
+        <div class="race"><span><b>봄 하프 마라톤</b><br><span class="g">4월, 하프</span></span><strong class="num">D-122</strong></div>
+       </div>
+      </div>
+      <div class="ph-nav"><span class="cur"><svg><use href="#i-home"/></svg>홈</span><span><svg><use href="#i-runs"/></svg>기록</span><span class="plus"><svg><use href="#i-plus"/></svg></span><span><svg><use href="#i-rank"/></svg>랭킹</span><span><svg><use href="#i-tier"/></svg>티어</span></div>
+     </div>
+    </div>
+   </article>
+
+   <div class="stage" aria-hidden="true"><p class="stage-note">새 디자인 시안이에요. 숫자와 이름은 예시예요.</p></div>
+  </div>
+ </section>
+
+ <section class="sec wrap" style="padding-top:0" aria-labelledby="vow-h">
+  <h2 id="vow-h">만들 때 지키고 싶은<br>세 가지.</h2>
+  <ol class="vows">
+   <li><span class="ln" aria-hidden="true">1</span>내 기록은 내 것. 가져오기와 내보내기는 쉽게.</li>
+   <li><span class="ln" aria-hidden="true">2</span>피드와 팔로우 부담 없이, 기록에만 집중.</li>
+   <li><span class="ln" aria-hidden="true">3</span>기본 기록 분석은 누구나 쓸 수 있게.</li>
+  </ol>
+  <p class="note">기본 웹앱은 지금 써 볼 수 있고, 새 앱은 만드는 중이에요. 위 약속은 출시 전에 설문 의견을 반영해 확정할게요.</p>
+ </section>
+
+ <section class="cta wrap" id="survey" aria-labelledby="cta-h">
+  <div class="box">
+   <img data-medal-big src="m/gold-1.webp" alt="" loading="lazy" width="1000" height="1000">
+   <span class="gift">사전예약 혜택</span>
+   <h2 id="cta-h">프리미엄 플랜<br>1년 무료로 시작해요.</h2>
+   <p>출시 전에 사전예약해 주시는 분께 프리미엄 플랜 1년 무료 이용권을 드려요. 1분 설문에 답해 주시면 원하는 기능을 먼저 반영할게요.</p>
+   <a class="buy" href="https://tally.so/r/2jA6jb" target="_blank" rel="noopener">사전예약하기<span class="sr"> (새 창)</span></a>
+   <small>이용권은 출시 후 사전예약 시 입력한 이메일로 안내드려요.</small>
+  </div>
+ </section>
+</main>
+
+<footer class="wrap">
+ <span class="wm" role="img" aria-label="TRACK"><svg aria-hidden="true"><use href="#lane-t"/></svg>RACK</span>
+ <span>© TRACK</span>
+ <span>인스타그램 <a href="https://www.instagram.com/mytrack_official" target="_blank" rel="noopener">@mytrack_official<span class="sr"> (새 창)</span></a> 에서 개발 소식을 전해요</span>
+</footer>
+
 <script>
-(function(){var els=document.querySelectorAll('.rv');if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
-var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.15});els.forEach(function(e){io.observe(e)})})();
-</script>
-<script>
-(function(){var t=document.querySelector('.track'),ds=[].slice.call(t.querySelectorAll('.d')),f=[1,.93,.86],tick=false;
-function u(){tick=false;var h=t.clientHeight-10,m=document.documentElement.scrollHeight-window.innerHeight,p=m>0?Math.min(1,Math.max(0,window.scrollY/m)):0;ds.forEach(function(d,i){d.style.transform='translateY('+(h*p*f[i]).toFixed(1)+'px)'})}
-function r(){if(!tick){tick=true;requestAnimationFrame(u)}}
-window.addEventListener('scroll',r,{passive:true});window.addEventListener('resize',r);u()})();
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const root=document.documentElement;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* 티어: 이름, 파일, 밝은쪽, 어두운쪽, 글자, 예시 점수, 시작 점수
+   브론즈·플래티넘 밝은쪽은 흰 글자 대비 4.5:1을 위해 앱 v1보다 어둡게 조정 (DESIGN.md 참고) */
+const T=[['브론즈','bronze','#AE6043','#6E3B2A','#FFFFFF',378,0],['실버','silver','#F3F5F7','#AEB7C1','#14161A',478,400],['골드','gold','#FBDD78','#DBA61E','#14161A',548,500],['플래티넘','platinum','#26817C','#07504F','#FFFFFF',648,600],['다이아','diamond','#DCE8FF','#7FA4F2','#14161A',748,700],['마스터','master','#C02A50','#4E0519','#FFFFFF',848,800],['챌린저','challenger','#2A3014','#08090B','#C6FF00',921,900]];
+const G=[[0,'브론즈 3'],[333,'브론즈 2'],[366,'브론즈 1'],[400,'실버 3'],[433,'실버 2'],[466,'실버 1'],[500,'골드 3'],[533,'골드 2'],[566,'골드 1'],[600,'플래티넘 3'],[633,'플래티넘 2'],[666,'플래티넘 1'],[700,'다이아 3'],[733,'다이아 2'],[766,'다이아 1'],[800,'마스터 3'],[833,'마스터 2'],[866,'마스터 1'],[900,'챌린저']];
+const HAVE=['bronze-1','bronze-2','silver-1','silver-3','gold-1','gold-2','platinum-1','platinum-2','diamond-1','diamond-2','master-1','master-2','challenger-1'];
+let ti=2;
+
+$('#tiers').innerHTML=T.map((t,i)=>`<button type="button" data-t="${i}" aria-pressed="${i==ti}" aria-label="${t[0]}"><img src="m/${t[1]}-xs.webp" alt="" width="44" height="44">${t[0]}</button>`).join('');
+
+const spin=(t,turn)=>{if(reduce)return;const m=$('#medal');m.style.setProperty('--spin-t',t);m.style.setProperty('--turn',turn);m.classList.remove('spin');void m.offsetWidth;m.classList.add('spin')};
+
+const apply=(first)=>{
+ const t=T[ti],s=t[5];let k=0;G.forEach((g,j)=>{if(s>=g[0])k=j});
+ const name=G[k][1],nx=G[k+1],sub=name.split(' ')[1]||'1',file=HAVE.includes(t[1]+'-'+sub)?t[1]+'-'+sub:t[1]+'-1';
+ ['a','b','on'].forEach((v,j)=>root.style.setProperty('--'+v,t[2+j]));
+ /* 버튼은 전환 없이 바로 바뀌도록 등록하지 않은 변수로 따로 둠 */
+ root.style.setProperty('--btn-bg',t[4]);root.style.setProperty('--btn-fg',t[3]);
+ const big=$('#medal-img');big.src=`m/${t[1]}-1.webp`;big.alt=`${t[0]} 티어 메달 (예시)`;
+ $$('[data-medal]').forEach(e=>e.src=`m/${file}-m.webp`);
+ $$('[data-medal-big]').forEach(e=>e.src=`m/${t[1]}-1.webp`);
+ $$('[data-tname]').forEach(e=>e.textContent=name);
+ $$('[data-tscore]').forEach(e=>e.textContent=`예상 ${s}점`);
+ $$('[data-tnext]').forEach(e=>e.textContent=nx?`${nx[1]}까지 ${nx[0]-s}점`:'가장 높은 티어');
+ $$('[data-tpct]').forEach(e=>e.style.width=(nx?(s-G[k][0])/(nx[0]-G[k][0])*100:100)+'%');
+ $$('[data-shelf]').forEach(e=>e.innerHTML=T.map((x,j)=>`<div class="${j>ti?'off':''}"><img src="m/${x[1]}-xs.webp" alt="" width="128" height="128" loading="lazy">${x[0]}<small>${j>ti?x[6]+'점부터':j==ti?'지금':'받음'}</small></div>`).join(''));
+ $$('#tiers button').forEach((b,j)=>b.setAttribute('aria-pressed',j==ti));
+  if(!first)spin('2.2s','-1080deg');
+};
+$('#tiers').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||+b.dataset.t==ti)return;ti=+b.dataset.t;apply()});
+apply(true);
+
+/* 기능 소개: 넓은 화면에서는 오른쪽 휴대폰 한 대가 바뀜 */
+const feats=$$('.f'),stage=$('.stage');
+feats.forEach(f=>{const s=document.createElement('div');s.className='slot';s.append(f.querySelector('.ph').cloneNode(true));stage.insertBefore(s,stage.lastElementChild)});
+const slots=$$('.stage .slot');
+const setOn=k=>{feats.forEach((f,i)=>f.classList.toggle('on',i==k));slots.forEach((s,i)=>s.classList.toggle('on',i==k))};
+setOn(0);
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)setOn(+x.target.dataset.k)}),{rootMargin:'-45% 0px -45% 0px'});
+feats.forEach(f=>io.observe(f));
+
+/* 왼쪽 트랙: 첫 화면을 지나면 나타나고, 스크롤을 따라 점이 달림 */
+const bar=$('#bar'),rail=$('.rail'),dot=rail.querySelector('b'),hero=$('#hero');let tick=0;
+const run=()=>{tick=0;const h=rail.clientHeight-12,m=root.scrollHeight-innerHeight,p=m>0?Math.min(1,Math.max(0,scrollY/m)):0;dot.style.transform=`translateY(${(h*p).toFixed(1)}px)`;rail.classList.toggle('on',scrollY>hero.offsetHeight*.6);
+ const sv=$('#survey').getBoundingClientRect();bar.classList.toggle('on',scrollY>hero.offsetHeight-60&&!(sv.top<innerHeight*.7&&sv.bottom>0))};
+addEventListener('scroll',()=>{if(!tick){tick=1;requestAnimationFrame(run)}},{passive:true});addEventListener('resize',run);run();
+})();
 </script>
 </body>
 </html>
