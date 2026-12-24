@@ -14,13 +14,15 @@
 <meta property="og:title" content="TRACK · 내 러닝, 티어로 보여 줄게요">
 <meta property="og:description" content="나이·성별을 반영한 5km·10km 기록으로 브론즈부터 챌린저까지. 사전예약하면 출시될 때 알려 드려요.">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:image" content="https://victorybeforefight.github.io/track/assets/og-2.jpg">
+<meta property="og:image" content="https://victorybeforefight.github.io/track/assets/og-3.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="TRACK 로고와 러닝 티어 메달">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="twitter:image" content="https://victorybeforefight.github.io/track/assets/og-3.jpg">
+<link rel="icon" href="assets/favicon-2.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32-2.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon-2.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preload" as="image" href="m/gold-1.webp" fetchpriority="high">
@@ -58,14 +60,15 @@ h2{font-size:clamp(32px,4.6vw,56px);line-height:1.16;font-weight:800;letter-spac
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* 로고 */
-.wm{display:inline-flex;align-items:center;font-weight:900;letter-spacing:-.01em;line-height:1;text-decoration:none}
-.wm svg{width:1em;height:1em;margin-right:.08em;flex:none}
+.wm{display:inline-flex;align-items:center;text-decoration:none;--h:18px}
+a.wm{min-height:44px}
+.wm svg{display:block;height:var(--h);width:calc(var(--h) * 3.4747);flex:none}
 
 /* ── 첫 화면: 티어 색이 화면을 채우고 메달이 주인공 ───────────── */
 .hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(155deg,var(--a) 0%,var(--b) 100%);color:var(--on);transition:--a .5s var(--ease-out),--b .5s var(--ease-out)}
 .hero .wrap{position:relative;min-height:min(900px,100svh);display:grid;grid-template-rows:auto 1fr auto;padding-block:20px clamp(24px,3vw,40px)}
 .top{display:flex;justify-content:space-between;align-items:center;gap:16px;position:relative;z-index:2}
-.top .wm{font-size:26px}
+.top .wm{--h:20px}
 .badge{position:relative;font-size:14px;font-weight:700;border:1.5px solid currentColor;border-radius:99px;padding:5px 14px;line-height:1.3;white-space:nowrap;text-decoration:none;transition:background-color .2s}
 .badge::after{content:"";position:absolute;inset:-8px -4px}
 .badge:hover{background:color-mix(in srgb,var(--on) 12%,transparent)}
@@ -73,7 +76,7 @@ h2{font-size:clamp(32px,4.6vw,56px);line-height:1.16;font-weight:800;letter-spac
 .bar{position:fixed;inset:0 0 auto;z-index:30;background:var(--bg);border-bottom:1px solid var(--line);transform:translateY(-100%);visibility:hidden;transition:transform .35s var(--ease-out),visibility 0s .35s}
 .bar.on{transform:none;visibility:visible;transition:transform .35s var(--ease-out),visibility 0s}
 .bar .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;height:60px;padding-top:env(safe-area-inset-top,0px)}
-.bar .wm{font-size:22px}
+.bar .wm{--h:18px}
 .bar .cta-s{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:99px;background:var(--ink);color:var(--bg);font-weight:800;font-size:15px;text-decoration:none;transition:transform .2s var(--ease-out)}
 .bar .cta-s:hover{transform:translateY(-1px)}
 .bar .cta-s:focus-visible{outline-color:var(--ink)}
@@ -142,7 +145,7 @@ html:not(.js) .lanes{display:none}
 .ph *{min-width:0}
 .ph-scr{position:absolute;inset:0 0 82px;overflow:hidden}
 .ph-top{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;height:70px;padding:20px 26px 0 22px}
-.ph-top .wm{font-size:22px}
+.ph-top .wm{--h:23px}
 .ex{font-size:12px;font-weight:700;border:1.5px solid currentColor;border-radius:99px;padding:2px 9px;line-height:1.3}
 .ph-hero{background:linear-gradient(155deg,var(--a),var(--b));color:var(--on);position:relative;overflow:hidden}
 .ph-hero .body{position:relative;padding:12px 20px 22px;min-height:262px}
@@ -207,7 +210,7 @@ html:not(.js) .lanes{display:none}
 .buy:focus-visible{outline-color:#F4F5F2}
 .cta small{display:block;font-size:14px;color:#A2A9B2;margin-top:16px}
 footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px 24px;padding-block:28px 48px;font-size:15px;color:var(--mut)}
-footer .wm{font-size:20px;color:var(--ink)}
+footer .wm{--h:18px;color:var(--ink)}
 footer a{display:inline-flex;align-items:center;min-height:44px;padding-inline:2px}
 
 /* ── 넓은 화면 ──────────────────────────────────────────── */
@@ -235,7 +238,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding-inline:2
  .cta .box{padding-bottom:230px}
  .cta .box>img{width:280px;right:-56px;bottom:-70px;top:auto;translate:none}
 }
-@media (max-width:380px){.ph{zoom:.76}.top .wm{font-size:23px}}
+@media (max-width:380px){.ph{zoom:.76}.top .wm{--h:18px}.ph-top .wm{--h:24px}}
 @media (min-width:761px){.rail{display:block}}
 @media (max-width:760px){.rail{display:none}}
 @media (prefers-reduced-motion:reduce){
@@ -247,7 +250,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding-inline:2
 <body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
- <symbol id="lane-t" viewBox="0 0 100 100"><path fill="none" stroke="currentColor" stroke-width="13" d="M8 18H92M8 37H19Q41 37 41 59V92M92 37H81Q59 37 59 59V92"/></symbol>
+ <symbol id="wm" viewBox="0 12 264.08 76"><path fill="currentColor" d="M0 12H56A31.75 31.75 0 0 1 56 75.5H39V65.5H56A21.75 21.75 0 0 0 56 22H0ZM0 29.5H56A14.25 14.25 0 0 1 56 58H39V48H56A4.25 4.25 0 0 0 56 39.5H0ZM13 29.5H25V88H13ZM39 29.5H51V88H39ZM55 65.5H68.44L85.99 88H72.55ZM95.75 88V33A21 21 0 0 1 137.75 33V88H125.75V33A9 9 0 0 0 107.75 33V88ZM107.25 57.6H126.25V67.6H107.25ZM194.75 12H186.75A38 38 0 0 0 186.75 88H194.75V76H186.75A26 26 0 0 1 186.75 24H194.75ZM205.75 12H217.75V88H205.75ZM216.75 44.12L233.75 12H248.75L216.75 62.12ZM226.75 44.68H240.25L264.08 88H250.58Z"/></symbol>
  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11.5 12 4l8 7.5V20h-5.5v-5.5h-5V20H4z"/></symbol>
  <symbol id="i-runs" viewBox="0 0 24 24"><path d="M5 20v-6M12 20V5M19 20v-9"/></symbol>
  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
@@ -255,14 +258,14 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding-inline:2
  <symbol id="i-tier" viewBox="0 0 24 24"><circle cx="12" cy="14" r="6"/><path d="M8.5 9 6 3M15.5 9 18 3M12 11.5v5"/></symbol>
 </svg>
 
-<div class="bar" id="bar"><div class="wrap"><a class="wm" href="#hero" aria-label="TRACK 맨 위로"><svg aria-hidden="true"><use href="#lane-t"/></svg>RACK</a><a class="cta-s" href="#survey">사전예약</a></div></div>
+<div class="bar" id="bar"><div class="wrap"><a class="wm" href="#hero" aria-label="TRACK 맨 위로"><svg viewBox="0 12 264.08 76" aria-hidden="true"><use href="#wm"/></svg></a><a class="cta-s" href="#survey">사전예약</a></div></div>
 
 <div class="rail" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
 
 <header class="hero" id="hero">
  <div class="wrap">
   <div class="top">
-   <a class="wm" href="#hero" aria-label="TRACK"><svg aria-hidden="true"><use href="#lane-t"/></svg>RACK</a>
+   <a class="wm" href="#hero" aria-label="TRACK"><svg viewBox="0 12 264.08 76" aria-hidden="true"><use href="#wm"/></svg></a>
    <a class="badge" href="#survey">사전예약 중</a>
   </div>
   <figure class="medal spin" id="medal" style="margin:0">
@@ -312,7 +315,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding-inline:2
      <div class="ph" role="img" aria-label="TRACK 티어 화면 예시">
       <div class="ph-scr">
        <div class="ph-hero">
-        <div class="ph-top"><span class="wm"><svg aria-hidden="true"><use href="#lane-t"/></svg>RACK</span><span class="ex">예시</span></div>
+        <div class="ph-top"><span class="wm"><svg viewBox="0 12 264.08 76" aria-hidden="true"><use href="#wm"/></svg></span><span class="ex">예시</span></div>
         <div class="tierhero"><img class="m" data-medal src="m/gold-2-m.webp" alt="" width="480" height="480" loading="lazy"><span class="tn" data-tname>골드 2</span><b class="num" data-tscore>예상 548점</b></div>
        </div>
        <div class="pad">
@@ -415,7 +418,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding-inline:2
      <div class="ph" role="img" aria-label="TRACK 홈 화면 예시">
       <div class="ph-scr">
        <div class="ph-hero">
-        <div class="ph-top"><span class="wm"><svg aria-hidden="true"><use href="#lane-t"/></svg>RACK</span><span class="ex">예시</span></div>
+        <div class="ph-top"><span class="wm"><svg viewBox="0 12 264.08 76" aria-hidden="true"><use href="#wm"/></svg></span><span class="ex">예시</span></div>
         <div class="body">
          <img class="m" data-medal src="m/gold-2-m.webp" alt="" width="480" height="480" loading="lazy">
          <span class="tn" data-tname>골드 2</span>
@@ -461,7 +464,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding-inline:2
 </main>
 
 <footer class="wrap">
- <span class="wm" role="img" aria-label="TRACK"><svg aria-hidden="true"><use href="#lane-t"/></svg>RACK</span>
+ <span class="wm" role="img" aria-label="TRACK"><svg viewBox="0 12 264.08 76" aria-hidden="true"><use href="#wm"/></svg></span>
  <span>© TRACK</span>
  <span>인스타그램 <a href="https://www.instagram.com/mytrack_official" target="_blank" rel="noopener">@mytrack_official<span class="sr"> (새 창)</span></a> 에서 개발 소식을 전해요</span>
 </footer>
